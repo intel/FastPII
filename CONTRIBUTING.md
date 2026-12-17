@@ -1,13 +1,15 @@
 # Contributing
 
-### License
+## License
 
-<PROJECT NAME> is licensed under the terms in [LICENSE]<link to license file in repo>. By contributing to the project, you agree to the license and copyright terms therein and release your contribution under these terms.
+FastPII is licensed under the terms in [LICENSE](LICENSE). By contributing to the project, you agree to the license and copyright terms therein and release your contribution under these terms.
 
-### Sign your work
+## Sign your work
 
-Please use the sign-off line at the end of the patch. Your signature certifies that you wrote the patch or otherwise have the right to pass it on as an open source patch. The rules are pretty simple: if you can certify
-the below (from [developercertificate.org](http://developercertificate.org/)):
+Please include a sign-off line at the end of every commit message. Your
+signature certifies that you wrote the patch or otherwise have the right to
+contribute it under the project license, as stated in the Developer Certificate
+of Origin ([developercertificate.org](https://developercertificate.org/)):
 
 ```
 Developer Certificate of Origin
@@ -47,11 +49,47 @@ By making a contribution to this project, I certify that:
     this project or the open source license(s) involved.
 ```
 
-Then you just add a line to every git commit message saying:
+Add a sign-off line to every git commit message using your known identity
+(anonymous contributions are not accepted):
 
-    Signed-off-by: Joe Smith <joe.smith@email.com>
+    Signed-off-by: Jane Doe <jane.doe@example.com>
 
-Using your known identity (sorry, no anonymous contributions.)
+With `user.name` and `user.email` configured in Git, `git commit -s` adds this
+line automatically.
 
-If you set your `user.name` and `user.email` git configs, you can sign your
-commit automatically with `git commit -s`.
+## Development workflow
+
+Start with [architecture](docs/ARCHITECTURE.md) and [API](docs/API.md). This
+project targets one model architecture; changes that broaden the model contract
+need an explicit design and validation.
+
+1. Describe the affected behavior and owning module.
+2. Check callers, external data formats, threading and checkpoint policy.
+3. Make the smallest coherent change. Keep refactoring, numerical changes and new features separate.
+4. Run the relevant checks (`scripts/run_checks.sh` and `tests/integration/`). Record the commands,
+   model/version, results and any checks not run.
+5. Review the diff for unrelated files, stale comments, redundant checks and unused abstractions.
+
+## Build and tests
+
+```sh
+./scripts/run_checks.sh portable      # parser and decoder; no weights
+./scripts/run_checks.sh model checkpoints/origin
+./scripts/run_checks.sh bench checkpoints/origin
+```
+
+The portable tier also works with the explicit CMake commands behind the script:
+
+```sh
+cmake -S . -B build-portable -DPII_BUILD_ENGINE=OFF -DPII_BUILD_SERVER=OFF
+cmake --build build-portable -j 2
+ctest --test-dir build-portable --output-on-failure
+```
+
+The model and performance tiers need the supported x86 ISA, a compatible
+checkpoint, and an otherwise idle benchmark resource. See `scripts/run_checks.sh`
+and `tests/integration/` for the full set of checks.
+
+Changes to dependencies must update their pinned revisions and notices and use a
+fresh build directory. Contributions are licensed under Apache-2.0; preserve
+existing upstream attribution for third-party code.

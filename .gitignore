@@ -1,0 +1,16 @@
+/build*/
+/checkpoints/
+/.tools/
+/.venv/
+/static/
+/fastpii-static/
+__pycache__/
+*.pyc
+*.profraw
+*.profdata
+crash-*
+timeout-*
+oom-*
+.env
+/results/
+/dist/
