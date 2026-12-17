@@ -1,0 +1,25 @@
+FastPII
+Copyright (C) 2026 Intel Corporation
+SPDX-License-Identifier: Apache-2.0
+
+A C++ CPU inference engine for the Open Privacy Filter model family. Model
+weights and any checkpoint-specific decode policy are obtained separately from
+their publishers; they are not part of this source distribution.
+
+Third-party components retain their own licenses and copyright notices:
+- oneDNN: Apache-2.0, https://github.com/oneapi-src/oneDNN
+- oneTBB: Apache-2.0, https://github.com/oneapi-src/oneTBB
+- tokenizers-cpp: Apache-2.0, https://github.com/mlc-ai/tokenizers-cpp
+- Hugging Face tokenizers: Apache-2.0, https://github.com/huggingface/tokenizers
+- cpp-httplib 0.46.1: MIT, Copyright (c) Yuji Hirose
+- JSON for Modern C++ 3.11.3: MIT, Copyright (c) 2013-2023 Niels Lohmann
+
+oneDNN (fetched at configure time unless an installed package is supplied via
+dnnl_DIR), tokenizers-cpp, cpp-httplib and JSON for Modern C++ are obtained from
+their upstream repositories; Rust dependencies are fetched by Cargo at build
+time according to cmake/tokenizers.Cargo.lock, and oneTBB is linked from system
+packages. None of these components is copied into this source distribution;
+their license files come with those upstream checkouts or packages.
+
+"Open Privacy Filter" identifies the model family. This project is not
+affiliated with or endorsed by OpenAI.
